@@ -4,7 +4,7 @@
   "description": "avaliador de solução programática",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test"
   },
   "author": "Hoheckell",
   "license": "ISC",
@@ -13,5 +13,8 @@
     "esprima": "^4.0.1",
     "express": "^5.2.1",
     "vm": "^0.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
   }
 }

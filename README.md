@@ -238,6 +238,28 @@ node server.js
 ```
 Acesse localmente em seu navegador: **[http://localhost:3000](http://localhost:3000)**
 
+### 4. Executar os Testes E2E (Playwright)
+O projeto conta com uma camada robusta de testes ponta a ponta (E2E) para certificar a interface e a integração com o motor de predição:
+```bash
+# Executa todos os testes E2E em modo headless
+npm test
+
+# Para depurar visualmente através do painel interativo do Playwright
+npx playwright test --ui
+```
+
+---
+
+# Integração Contínua (GitHub Actions CI/CD)
+
+O pipeline do **GitHub Actions** está configurado e ativo em `.github/workflows/playwright.yml`. A cada envio (`push`) ou solicitação de alteração (`pull request`) no repositório, a esteira executa de forma automática e integrada as seguintes fases:
+
+1. **Instalação das Dependências**: Realiza o setup do ambiente e instala as dependências do Node.js.
+2. **Treinamento e Normalização**: Roda `node engine/ml/train.js` para treinar a rede neural localmente no executor da esteira.
+3. **Instalação de Navegadores**: Instala os binários do Chromium e suas dependências de sistema operacional para rodar os testes.
+4. **Execução E2E**: Executa o comando de testes e gera relatórios interativos.
+5. **Arquivamento de Logs**: Em caso de alguma falha ou instabilidade de interface, anexa um screenshot/trace detalhado do erro aos artefatos de build do GitHub.
+
 ---
 
 # Licença
