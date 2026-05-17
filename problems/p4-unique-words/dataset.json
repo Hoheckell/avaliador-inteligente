@@ -1,0 +1,62 @@
+[
+  {
+    "code": "function solve(s){return new Set(s.toLowerCase().split(' ')).size;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,1,0,0],
+    "correctness": 1,
+    "score": 10
+  },
+  {
+    "code": "function solve(s){const words=s.toLowerCase().split(' ');const unique={};for(let w of words)unique[w]=1;return Object.keys(unique).length;} module.exports=solve;",
+    "features": [1,0,0,0,0,1,0,1,0,0,0],
+    "correctness": 1,
+    "score": 8
+  },
+  {
+    "code": "function solve(s){return s.split(' ').length;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 2
+  },
+  {
+    "code": "function solve(s){let count=0;let words=s.split(' ');for(let i=0;i<words.length;i++){let unique=true;for(let j=0;j<i;j++){if(words[i].toLowerCase()===words[j].toLowerCase()){unique=false;break;}}if(unique)count++;}return count;} module.exports=solve;",
+    "features": [2,1,0,0,1,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 5
+  },
+  {
+    "code": "function solve(s){return 1;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 0
+  },
+  {
+    "code": "function solve(s){const map=new Map();for(let w of s.toLowerCase().split(' ')){map.set(w,1);}return map.size;} module.exports=solve;",
+    "features": [1,0,0,0,0,1,0,0,1,1,0],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(s){const arr=s.split(' ');const filtered=arr.filter((v,i,a)=>a.indexOf(v.toLowerCase())===i);return filtered.length;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 3
+  },
+  {
+    "code": "function solve(s){return s.toLowerCase().split(' ').reduce((acc,w)=>{acc.add(w);return acc;},new Set()).size;} module.exports=solve;",
+    "features": [0,0,1,0,0,0,0,0,1,0,0],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(s){return s.split(' ').filter((v,i,a)=>a.indexOf(v)===i).length;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 3
+  },
+  {
+    "code": "function solve(s){const words=[...new Set(s.toLowerCase().split(' '))];return words.length;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,1,0,0],
+    "correctness": 1,
+    "score": 10
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "code": "function solve(arr){const unique=[...new Set(arr)].sort((a,b)=>b-a);return unique.length>=2?unique[1]:null;} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 10
+  },
+  {
+    "code": "function solve(arr){let max=null,second=null;for(let n of arr){if(max===null||n>max){second=max;max=n;}else if(n!==max&&(second===null||n>second)){second=n;}}return second;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,1],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(arr){let s=arr.sort((a,b)=>b-a);for(let i=1;i<s.length;i++){if(s[i]<s[0])return s[i];}return null;} module.exports=solve;",
+    "features": [1,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 7
+  },
+  {
+    "code": "function solve(arr){return arr[1];} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 0
+  },
+  {
+    "code": "function solve(arr){return arr.sort()[arr.length-2];} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 2
+  },
+  {
+    "code": "function solve(arr){const set=new Set(arr);if(set.size<2)return null;set.delete(Math.max(...set));return Math.max(...set);} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,1,0,0],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(arr){let max=-Infinity,second=-Infinity;for(let n of arr){if(n>max){second=max;max=n;}else if(n>second&&n!==max){second=n;}}return second===-Infinity?null:second;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,1],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(arr){return arr.reduce((a,b)=>b>a?b:a);} module.exports=solve;",
+    "features": [0,0,1,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 3
+  },
+  {
+    "code": "function solve(arr){arr.sort((a,b)=>b-a);return arr[1]??null;} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 2
+  },
+  {
+    "code": "function solve(arr){const sorted=[...new Set(arr)].sort((a,b)=>b-a);return sorted[1]??null;} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 10
+  }
+]

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliador de Código JS</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: #1e2130;
+      border: 1px solid #2d3148;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background: #12141f;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236366f1' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    select:focus { border-color: #6366f1; }
+
+    .problem-badge {
+      display: inline-block;
+      background: #1a1d2e;
+      border: 1px solid #6366f1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    #problem-description {
+      font-size: 1rem;
+      color: #c7d2fe;
+      line-height: 1.6;
+      padding: 14px 16px;
+      background: #12141f;
+      border-left: 3px solid #6366f1;
+      border-radius: 0 8px 8px 0;
+      margin-top: 8px;
+    }
+
+    textarea#code {
+      width: 100%;
+      height: 220px;
+      background: #12141f;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      color: #a5f3fc;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      padding: 14px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea#code:focus { border-color: #6366f1; }
+
+    .btn-evaluate {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-top: 16px;
+    }
+
+    .btn-evaluate:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-evaluate:active { transform: translateY(0); }
+    .btn-evaluate:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .result-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #2d3148;
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #result {
+      min-height: 80px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    #result h1, #result h2, #result h3 {
+      color: #a78bfa;
+      margin: 12px 0 6px;
+    }
+
+    #result p { margin-bottom: 10px; }
+    #result ul, #result ol { padding-left: 20px; margin-bottom: 10px; }
+    #result li { margin-bottom: 4px; }
+
+    #result code {
+      background: #12141f;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #a5f3fc;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    #result strong { color: #c7d2fe; }
+
+    .placeholder-text {
+      color: #475569;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>⚡ Avaliador de Código JS</h1>
+      <p>Selecione um problema, escreva sua solução e receba feedback inteligente.</p>
+    </header>
+
+    <!-- Seleção de problema -->
+    <div class="card">
+      <label for="problem-select">Problema</label>
+      <select id="problem-select" onchange="onProblemChange()">
+        <option value="p1">Problema 1 – Elemento mais frequente em um array</option>
+        <option value="p2">Problema 2 – Verificar se uma string é palíndromo</option>
+        <option value="p3">Problema 3 – Segundo maior número de um array</option>
+        <option value="p4">Problema 4 – Contar palavras únicas em uma string</option>
+        <option value="p5">Problema 5 – Verificar interseção entre dois arrays</option>
+      </select>
+
+      <div id="problem-description" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- Editor de código -->
+    <div class="card">
+      <label for="code">Sua solução</label>
+      <textarea id="code" spellcheck="false"></textarea>
+      <button class="btn-evaluate" id="btn-evaluate" onclick="evaluateCode()">Avaliar</button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="card">
+      <div class="result-header">
+        <h3>Feedback da IA</h3>
+        <div class="spinner" id="spinner"></div>
+      </div>
+      <div id="result">
+        <span class="placeholder-text">O feedback aparecerá aqui após a avaliação...</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Inicializa com o primeiro problema ao carregar
+    onProblemChange();
+  </script>
+</body>
+</html>

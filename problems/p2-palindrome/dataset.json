@@ -1,0 +1,62 @@
+[
+  {
+    "code": "function solve(s){return s === s.split('').reverse().join('');} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 10
+  },
+  {
+    "code": "function solve(s){let r='';for(let i=s.length-1;i>=0;i--){r+=s[i];}return r===s;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 8
+  },
+  {
+    "code": "function solve(s){for(let i=0;i<s.length/2;i++){if(s[i]!==s[s.length-1-i])return false;}return true;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(s){return s[0]===s[s.length-1];} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 2
+  },
+  {
+    "code": "function solve(s){return true;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 0
+  },
+  {
+    "code": "function solve(s){return s.split('').reverse().join('')===s;} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 10
+  },
+  {
+    "code": "function solve(s){let inv=[];for(let c of s){inv.unshift(c);}return inv.join('')===s;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 7
+  },
+  {
+    "code": "function solve(s){return s.length===0;} module.exports=solve;",
+    "features": [0,0,0,0,0,0,0,0,0,0,0],
+    "correctness": 0,
+    "score": 1
+  },
+  {
+    "code": "function solve(s){let l=0,r=s.length-1;while(l<r){if(s[l]!==s[r])return false;l++;r--;}return true;} module.exports=solve;",
+    "features": [1,0,0,0,0,0,0,0,0,0,1],
+    "correctness": 1,
+    "score": 9
+  },
+  {
+    "code": "function solve(s){const rev=Array.from(s).reverse().join('');return rev===s;} module.exports=solve;",
+    "features": [0,0,0,1,0,0,0,0,0,0,0],
+    "correctness": 1,
+    "score": 10
+  }
+]
