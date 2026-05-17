@@ -108,9 +108,9 @@ O sistema avalia dinamicamente cinco problemas de programação diferentes, cada
 
 ---
 
-# Reorganização Estrutural Profissional (Proposta)
+# Arquitetura Estrutural Profissional
 
-Para projetos em escala de produção, a organização dos arquivos deve seguir um padrão altamente profissional e desacoplado, sugerindo a seguinte reestruturação:
+A estrutura de arquivos do projeto está organizada sob um padrão modular e desacoplado, garantindo excelente legibilidade, facilidade de manutenção e conformidade com as melhores práticas de engenharia de software:
 
 ```text
 tensorflow-programacao/
@@ -185,6 +185,39 @@ Este projeto serve como ferramenta prática e exploração profunda nos seguinte
 
 ---
 
+# Integração com Built-in AI do Google Chrome (Gemini Nano)
+
+Para estender os limites pedagógicos do sistema com explicações em linguagem natural ricas e contextualizadas, o projeto suporta a integração com a **Built-in AI do Google Chrome**, rodando o modelo **Gemini Nano** localmente na máquina do estudante.
+
+Essa integração permite que o portal gere feedbacks textuais detalhados em tempo real diretamente no navegador do usuário, com **custo zero de processamento no servidor (API)**, baixíssima latência e máxima privacidade.
+
+### Como Habilitar o Gemini Nano no seu Navegador:
+
+Siga as instruções oficiais descritas na [documentação do Chrome for Developers](https://developer.chrome.com/docs/ai/built-in?hl=pt-br) para habilitar as APIs experimentais locais:
+
+1. **Ativar as Flags de IA do Chrome**:
+   - Abra uma nova aba no Google Chrome e acesse: `chrome://flags`
+   - Procure por **Prompt API for Gemini Nano** (`#prompt-api-for-gemini-nano`) e mude para **Enabled** (ou *Enabled multilingual*).
+   - Procure por **Optimization Guide On-Device Model** (`#optimization-guide-on-device-model`) e altere para **Enabled BypassPerfRequirement** (isso força o Chrome a ignorar restrições de desempenho de hardware local para desenvolvimento).
+   - Clique em **Relaunch** no canto inferior direito para reiniciar o navegador.
+
+2. **Garantir o Download do Modelo Local (Gemini Nano)**:
+   - Após reiniciar, acesse `chrome://components` na barra de endereços.
+   - Localize o componente **Optimization Guide On Device Model**.
+   - Clique no botão **Check for update** (Verificar atualizações) para forçar o download em segundo plano. 
+   - *Nota: O download do modelo (~3GB) ocorre em segundo plano e pode levar alguns minutos a depender da velocidade da rede. Acompanhe até que o status seja atualizado para "Up-to-date".*
+
+3. **Validar a Ativação**:
+   - Abra o Console do Chrome DevTools (`F12` ou `Ctrl+Shift+J`).
+   - Execute o comando:
+     ```javascript
+     await ai.canCreateTextSession();
+     ```
+   - O comando deve retornar `'readily'`, indicando que o modelo Gemini Nano está totalmente carregado e pronto na memória de execução local do seu navegador!
+   - Você também pode inspecionar o andamento e o log de requisições acessando o painel de diagnóstico interno em: `chrome://on-device-internals`
+
+---
+
 # Como Executar o Sistema
 
 ### 1. Instalar as Dependências
@@ -193,9 +226,9 @@ npm install
 ```
 
 ### 2. Treinar a Rede Neural (TensorFlow.js)
-Une os datasets estruturados de todos os problemas e treina as sinapses da rede neural:
+Une os datasets estruturados de todos os problemas e treina as sinapses da rede neural de seu novo diretório:
 ```bash
-node train.js
+node engine/ml/train.js
 ```
 
 ### 3. Iniciar o Servidor Web
