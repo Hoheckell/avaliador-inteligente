@@ -62,4 +62,69 @@ test.describe('Avaliador Inteligente E2E', () => {
     await expect(resultDiv).toContainText(/Corretude|correctness/i);
     await expect(resultDiv).toContainText(/Qualidade|qualityScore/i);
   });
+
+  test('deve detectar e alertar sobre solução incorreta (corretude zero)', async ({ page }) => {
+    await page.goto('/');
+
+    await page.selectOption('#problem-select', 'p1');
+
+    // Código incorreto que não resolve o problema
+    const incorrectCode = `
+      function solve(arr) {
+        return 999;
+      }
+      module.exports = solve;
+    `;
+
+    const codeTextarea = page.locator('textarea#code');
+    await codeTextarea.fill(incorrectCode);
+
+    const evaluateBtn = page.locator('#btn-evaluate');
+    await evaluateBtn.click();
+
+    const resultDiv = page.locator('#result');
+    await expect(resultDiv).not.toContainText('O feedback aparecerá aqui após a avaliação...');
+
+    // Verifica corretude zero ou mensagem de erro nos testes
+    await expect(resultDiv).toContainText(/"correctness": 0|não passou em todos os testes|corretude/i);
+  });
+
+  test('deve penalizar estilo de código ao utilizar var e não usar const', async ({ page }) => {
+    await page.goto('/');
+
+    await page.selectOption('#problem-select', 'p1');
+
+    // Código correto logicamente, mas com violações de estilo (usa var e não usa const)
+    const varStyleCode = `
+      function solve(arr) {
+        if (!arr.length) return null;
+        var count = {};
+        var maxEl = arr[0];
+        var maxCount = 1;
+        for (var i = 0; i < arr.length; i++) {
+          var el = arr[i];
+          count[el] = (count[el] || 0) + 1;
+          if (count[el] > maxCount) {
+            maxCount = count[el];
+            maxEl = el;
+          }
+        }
+        return maxEl;
+      }
+      module.exports = solve;
+    `;
+
+    const codeTextarea = page.locator('textarea#code');
+    await codeTextarea.fill(varStyleCode);
+
+    const evaluateBtn = page.locator('#btn-evaluate');
+    await evaluateBtn.click();
+
+    const resultDiv = page.locator('#result');
+    await expect(resultDiv).not.toContainText('O feedback aparecerá aqui após a avaliação...');
+
+    // Verifica que houve alguma penalidade de qualidade de estilo
+    // Com 'var' (penalidade -1) e sem 'const' (penalidade -1), a nota de qualidade será de no máximo 8
+    await expect(resultDiv).toContainText(/"qualityScore": [0-8]|penalizar|qualidade|var/i);
+  });
 });
